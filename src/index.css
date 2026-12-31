@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp A4 Tax Invoice Styling (Screen Preview + Print) */
+.invoice-sheet {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  line-height: 1.25;
+}
+
+.invoice-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.invoice-sheet .inv-border {
+  border: 1px solid #111111;
+}
+
+.invoice-sheet .inv-table th,
+.invoice-sheet .inv-table td {
+  border-left: 1px solid #111111;
+  border-right: 1px solid #111111;
+  padding: 2.5px 4px;
+  vertical-align: top;
+}
+
+.invoice-sheet .inv-table thead th {
+  border-top: 1px solid #111111;
+  border-bottom: 1px solid #111111;
+  font-weight: 700;
+  background-color: #f8f9fa;
+}
+
+.invoice-sheet .inv-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.invoice-sheet .inv-avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.invoice-brand-mark {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  -webkit-text-stroke: 2.2px #1e2a78;
+  text-shadow: 0 1px 0 #1e2a78;
+  line-height: 0.95;
+  paint-order: stroke fill;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 7mm 7mm 9mm 7mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .invoice-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .invoice-sheet .inv-table thead {
+    display: table-header-group;
+  }
+
+  .invoice-sheet .inv-table tbody {
+    display: table-row-group;
+  }
+
+  .invoice-sheet .inv-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .invoice-sheet .inv-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

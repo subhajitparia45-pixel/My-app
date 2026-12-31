@@ -1,0 +1,6 @@
+{
+  "name": "Onkar Wholesale Billing & Inventory",
+  "description": "Distribution and wholesale GST tax invoice generator and stock inventory management system with A4 printable invoices, stock ledger, and JSON/CSV backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
